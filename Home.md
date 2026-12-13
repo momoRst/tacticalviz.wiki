@@ -6,9 +6,9 @@ Année universitaire 2026–2027
 
 **Membres du groupe**
 
+- BAH Mamadou Sotho
 - BATTAL Mohammed Othmane
 - MAHAMOUD GUEDI Idil
-- BAH Mamadou Sotho
 
 **Technologies :** Python, HTML, CSS, JavaScript, D3.js v7 et GitHub Pages.
 
