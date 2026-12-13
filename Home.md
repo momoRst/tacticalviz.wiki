@@ -148,9 +148,9 @@ Le schéma fonctionnel suivant représente la disposition retenue dans le code a
 
 ```text
 ┌─────────────────────┬───────────────────────────────────────────────┐
-│ FILTRES COMMUNS     │ MATCH — SCORE ET INDICATEURS                   │
+│ FILTRES COMMUNS     │ MATCH — SCORE ET INDICATEURS                  │
 │ Match               ├───────────────────────────────────────────────┤
-│ Équipe              │ CHRONOLOGIE DES xG CUMULÉS      [Masquer]      │
+│ Équipe              │ CHRONOLOGIE DES xG CUMULÉS      [Masquer]     │
 │ Joueur              │ Courbes en escalier • survol • sélection      │
 │ Période             ├───────────────────────────────────────────────┤
 │                     │ Carte des tirs │ Densité et passes │ Voronoï  │
