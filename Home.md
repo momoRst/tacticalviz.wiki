@@ -128,7 +128,7 @@ La conception s’appuie sur la méthode des *Five Design-Sheets* présentée en
 
 Les premières pistes comprennent la carte des tirs, la courbe des xG, les réseaux et séquences de passes, la carte de chaleur, le diagramme de Voronoï, le radar et le tableau statistique. Les radars et tableaux bruts sont écartés afin de limiter la surcharge visuelle. Les représentations sont regroupées autour de trois axes : efficacité devant le but, progression du ballon et organisation spatiale.
 
-![Planche A — Exploration des pistes de conception](https://raw.githubusercontent.com/VOTRE_COMPTE/TacticalViz/main/docs/esquisses/planche-a.png)
+![Planche A — Exploration des pistes de conception](https://raw.githubusercontent.com/momoRst/tacticalviz/main/docs/esquisses/planche-a.png)
 
 *Figure 1 — Premières représentations, variantes et articulation entre chronologie et espace.*
 
@@ -136,7 +136,7 @@ Les premières pistes comprennent la carte des tirs, la courbe des xG, les rése
 
 Trois orientations sont étudiées : la comparaison directe des équipes, l’exploration des séquences de jeu et l’analyse spatiale. La juxtaposition des cartes, la comparaison simultanée des séquences et la classification des phases sont envisagées, puis écartées dans la réalisation actuelle afin de préserver la lisibilité et la simplicité des interactions.
 
-![Planche B — Évolution des pistes de conception](https://raw.githubusercontent.com/VOTRE_COMPTE/TacticalViz/main/docs/esquisses/planche-b.png)
+![Planche B — Évolution des pistes de conception](https://raw.githubusercontent.com/momoRst/tacticalviz/main/docs/esquisses/planche-b.png)
 
 *Figure 2 — Raffinement des pistes. L’étape 5 de cette illustration correspond à une maquette intermédiaire : ses onglets Séquences et Statistiques, son panneau latéral chiffré et sa frise simple ne constituent pas l’architecture définitive.*
 
