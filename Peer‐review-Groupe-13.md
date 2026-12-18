@@ -1,0 +1,46 @@
+# Peer-review — Projet Dataviz Lyon 1 M2 (2026–2027)
+
+- **Date :** 18 décembre 2026
+- **Groupe auteur de la relecture :** Groupe n° 3 — TacticalViz (BAH Mamadou Sotho, BATTAL Mohammed Othmane, MAHAMOUD GUEDI Idil)
+- **Groupe sur lequel porte la relecture :** Groupe n° 13 (Jawhar Marzougui, Wajdi Hamdoun, Mostafa Harmoush)
+
+---
+
+## 1. Problème
+
+### Reformulation du problème
+Le projet cherche à vérifier, à partir de milliers de parties professionnelles de *League of Legends*, la validité des idées reçues répétées par les commentateurs sur les facteurs de victoire (avance en or, objectifs neutres, côté de la carte et draft). Il vise à dépasser les simples tableaux statistiques existants en proposant une visualisation interactive multi-vues qui montre comment l'avantage se construit au fil du temps et varie selon les ligues. L'enjeu est également méthodologique, puisqu'il s'agit d'étudier l'association entre chaque objectif et la victoire, tout en tenant compte de l'avance en or des équipes.
+
+### Validité du problème et direction à creuser
+Nous estimons que le problème est tout à fait valide, pertinent et bien calibré pour un projet de visualisation interactive en M2. Les données d'Oracle's Elixir sont riches et bien adaptées aux tâches envisagées, malgré certaines limites de couverture et de granularité temporelle, et le besoin de dépasser les tableaux statiques de gol.gg ou Leaguepedia est clairement démontré.
+
+Comme direction particulière à creuser, nous proposons d'approfondir **l'impact des changements de méta et de saison (ou de patch majeur) sur la valeur réelle des objectifs**. En effet, le groupe mentionne que les objectifs évoluent selon les années (apparition des larves du Néant en 2024, d'Atakhan en 2025), mais il serait très intéressant d'explorer si le poids de l'écart d'or à 15 minutes ou la fréquence des remontées ont évolué d'une saison à l'autre suite aux ajustements d'équilibrage de Riot Games (comme les primes d'objectifs ou *objective bounties*). Cela permettrait de répondre directement à l'affirmation de l'introduction selon laquelle ces dynamiques changent d'une saison à l'autre.
+
+---
+
+## 2. État de l'art
+
+1. **Li, Q., Xu, P., Chan, Y. Y., Wang, Y., Wang, Z., Qu, H., et Ma, X. (2017).** « A Visual Analytics Approach for Understanding Reasons behind Snowballing and Comeback in MOBA Games ». *IEEE Transactions on Visualization and Computer Graphics*, 23(1), 211–220. https://doi.org/10.1109/TVCG.2016.2598415
+   - **Pourquoi cette référence est intéressante pour le groupe :** nous recommandons cet article scientifique de référence en analyse visuelle car il traite exactement des deux phénomènes au cœur des tâches 1 et 3 du projet : l'effet boule de neige (*snowballing*) et les remontées (*comebacks*) dans les jeux MOBA. Les auteurs proposent un workflow multi-vues qui relie la distribution globale d'un grand nombre de parties à l'exploration détaillée des événements clés qui déclenchent un retournement de situation. Le groupe pourra s'inspirer de leur manière de structurer le passage entre la vue macroscopique (corpus de matchs) et la vue microscopique (détail d'une partie précise).
+
+2. **Xenopoulos, P., Rulff, J., et Silva, C. (2022).** « ggViz: Accelerating Large-Scale Esports Game Analysis ». *Proceedings of the ACM on Human-Computer Interaction (CHI PLAY)*. https://doi.org/10.1145/3549501
+   - **Pourquoi cette référence est intéressante pour le groupe :** nous trouvons ce projet particulièrement complémentaire des travaux cités par le groupe, car il s'attaque précisément à la limite reprochée à LoL Esports / GRID : analyser un corpus de milliers de parties plutôt qu'un seul match à la fois. L'article montre comment concevoir une interface interactive permettant de filtrer, de retrouver des états de jeu précis (*game state retrieval*) et d'en produire des synthèses visuelles. Bien que cette étude porte sur *Counter-Strike: Global Offensive*, ses méthodes d'exploration interactive de grandes quantités de données sont transposables au contexte de *League of Legends*. Cela rejoint directement la logique des vues 1 et 3 du groupe et peut leur donner des pistes solides sur la gestion de l'interactivité et de la latence sur de gros volumes de données.
+
+---
+
+## 3. Proposition
+
+### Ce que nous aimons
+1. Nous apprécions particulièrement la rigueur méthodologique dès la formulation du sujet, notamment la précaution statistique entre corrélation et causalité qui se traduit concrètement par le bouton « à écart d'or égal » dans la vue 2.
+2. Nous trouvons que les quatre tâches sont très bien articulées autour des vraies questions que se pose un spectateur pendant un match, ce qui justifie pleinement le recours à quatre vues coordonnées plutôt qu'à un simple tableau de bord descriptif.
+3. Nous saluons le réalisme technique de la démarche, avec un pré-traitement prévu en Python pour ne pas surcharger le navigateur, une transparence annoncée sur les données manquantes de la LPL et un plan de secours pragmatique pour l'API Leaguepedia.
+
+### Ce que nous aurions fait différemment
+1. **Revoir l'encodage de la vue 3 pour éviter le chevauchement visuel (*overplotting*) :** nous aurions évité d'afficher des milliers de points individuels simultanément dans le nuage de points de la vue 3 (1 point = 1 partie). Sur plusieurs saisons et plusieurs ligues, la zone centrale risque de devenir illisible et d'alourdir le rendu D3. Nous aurions plutôt représenté l'ensemble des parties classiques par une carte de densité ou un pavage hexagonal (*hexbinning*) en arrière-plan, tout en conservant les points individuels uniquement pour les remontées (en orange) ou lors d'un filtrage précis. Il conviendrait également de distinguer les remontées selon leur définition réelle, car une équipe peut encore être en retard à la 25e minute et finalement remporter la partie.
+2. **Remplacer la grille de carrés de la vue 4 par un nuage de points (présence vs taux de victoire) :** dans la vue 4, nous aurions évité d'encoder le nombre de picks et bans par la taille des carrés et le taux de victoire par la couleur au sein d'une grille. En visualisation de données, la comparaison d'aires est perceptivement moins précise que la comparaison de positions sur un axe, et un champion très souvent banni mais rarement joué peut afficher un taux de victoire extrême sur un très petit échantillon. Nous aurions plutôt utilisé un nuage de points avec le taux de présence en abscisse, le taux de victoire en ordonnée, et les icônes des champions comme marqueurs, ce qui permettrait de repérer instantanément les champions dominants tout en gardant un filtre par classe.
+3. **Harmoniser strictement l'encodage de la couleur entre toutes les vues :** nous remarquons une contradiction dans les esquisses : la note sur les interactions indique « couleur = ligue (même partout) », mais la vue 3 utilise la couleur pour l'issue de la partie (bleu = victoire, gris = défaite, orange = remontée) et la vue 4 utilise une échelle divergente rouge/bleu pour le taux de victoire. Nous recommandons de conserver une couleur identique pour chaque ligue lorsqu'elle est représentée, tout en utilisant des palettes distinctes et des légendes explicites pour les autres variables. Des canaux visuels complémentaires, comme la forme ou le contour, permettraient également de limiter les risques de confusion.
+
+### Ce que nous aimerions voir
+1. **Afficher l'incertitude et la taille des échantillons dans la vue 1 :** nous aimerions voir apparaître des bandes de confiance (ou a minima le nombre de parties *n* au survol) autour des courbes de la vue 1. Aux extrêmes de l'écart d'or (-6k ou +6k), surtout lorsque l'utilisateur filtre sur une seule ligue et une seule année, le nombre de matchs devient très faible : montrer l'incertitude éviterait de tirer des conclusions abusives sur des courbes bruitées, ce qui renforcerait encore la rigueur statistique déjà présente dans la vue 2.
+2. **Permettre une comparaison directe entre ligues ou entre côtés dans la vue 2 :** nous aimerions voir un mode de comparaison côte à côte dans la vue 2 (par exemple via des barres groupées ou un diagramme en haltères / *dumbbell chart*). Actuellement, pour vérifier si le côté bleu est avantagé ou si le premier Baron pèse plus lourd en LCK qu'en LEC, l'utilisateur doit basculer le filtre global et mémoriser les valeurs précédentes. Une comparaison visuelle directe répondrait beaucoup plus efficacement à la problématique annoncée.
+3. **Ajouter une narration guidée ou des « mythes à tester » en entrée :** comme le public principal est composé de spectateurs réguliers qui veulent vérifier les idées reçues des commentateurs, nous aimerions voir 3 ou 4 boutons de raccourcis en haut de l'interface (par exemple : *« Vérifier : +3k or à 15 min = victoire ? »* ou *« Vérifier : le côté bleu gagne plus ? »*) qui appliquent automatiquement les bons filtres et mettent en évidence la zone pertinente. Cela faciliterait grandement la prise en main d'une interface multi-vues riche sans réduire sa liberté d'exploration.
